@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Botones Interactivos</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background: #eef3f7;
+    margin: 0;
+    padding: 20px;
+    overflow-x: hidden;
+  }
+
+  h1 {
+    color: #333;
+    transition: all 0.5s ease;
+  }
+
+  img {
+    width: 250px;
+    border-radius: 10px;
+    margin: 20px 0;
+    transition: all 0.5s ease;
+  }
+
+  button {
+    margin: 10px;
+    padding: 15px 25px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.5s ease;
+    position: relative;
+  }
+
+  #btn1 {
+    background-color: #4CAF50;
+    color: white;
+  }
+
+  #btn2 {
+    background-color: #2196F3;
+    color: white;
+  }
+
+  #btn1:hover { background-color: #45a049; }
+  #btn2:hover { background-color: #0b7dda; }
+
+  /* Imagen final centrada */
+  #final-img {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 50vw;
+    height: auto;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+    z-index: 10;
+    display: none;
+    border: 10px solid white;
+    box-shadow: 0 0 30px rgba(0,0,0,0.5);
+    border-radius: 15px;
+  }
+
+  /* Texto sobre la imagen final */
+  #love-text {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 4rem;
+    color: white;
+    font-weight: bold;
+    text-shadow: 0 0 25px rgba(255, 0, 100, 0.9);
+    z-index: 11;
+    display: none;
+    opacity: 0;
+    transition: opacity 1.5s ease;
+  }
+
+  /* Fondo oscuro cuando aparece la imagen final */
+  #overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0,0,0,0.6);
+    z-index: 9;
+    display: none;
+  }
+</style>
+</head>
+<body>
+
+<h1 id="question">¿Podríamos dejarte de mamadas y juegos para ya ser la pareja que éramos al inicio y poder casarnos para tener 4 escuincles?</h1>
+
+<img id="main-img" src="prueba2.png" alt="Gatito inicial">
+
+<div>
+  <button id="btn1">SÍ, TE AMO MUCHOOO ❤️</button>
+  <button id="btn2">NUNCAAAA 😡</button>
+</div>
+
+<!-- Fondo, imagen final y texto -->
+<div id="overlay"></div>
+<img id="final-img" src="PRUEBA1.jpg" alt="Imagen final">
+<div id="love-text">💖 TE AMO 💖, se que nunca me dejarias mi amor, ven vamos a hacer el primer chamaco</div>
+
+<script>
+  let clicks = 0;
+  const btn1 = document.getElementById("btn1");
+  const btn2 = document.getElementById("btn2");
+  const finalImg = document.getElementById("final-img");
+  const question = document.getElementById("question");
+  const overlay = document.getElementById("overlay");
+  const loveText = document.getElementById("love-text");
+
+  const textos = [
+    "¿Estás seguro de eso? 🥺",
+    "Piénsalo otra vez 💔",
+    "ES NETA 😢",
+    "Me duele escucharlo...",
+    "TE AMOOOO ❤️"
+  ];
+
+  // BOTÓN 2 (azul)
+  btn2.addEventListener("click", () => {
+    clicks++;
+
+    if (clicks <= textos.length) {
+      question.textContent = textos[clicks - 1];
+    }
+
+    // Botón 1 crece
+    const grow = 1 + clicks * 0.9;
+    btn1.style.transform = `scale(${grow})`;
+
+    // Botón 2 baja y se reduce
+    const shrink = 1 - clicks * 0.15;
+    btn2.style.transform = `scale(${Math.max(shrink, 0.2)})`;
+    btn2.style.opacity = 1 - clicks * 0.15;
+    btn2.style.top = `${clicks * 40}px`;
+
+    if (clicks >= 5) {
+      btn2.remove();
+      btn1.style.transition = "all 1s ease";
+      btn1.style.transform = "scale(0)";
+      setTimeout(() => {
+        overlay.style.display = "block";
+        finalImg.style.display = "block";
+        loveText.style.display = "block";
+        setTimeout(() => { loveText.style.opacity = "1"; }, 300);
+        document.body.style.overflow = "hidden";
+      }, 1000);
+    }
+  });
+
+  // BOTÓN 1 (verde) muestra la imagen y texto al instante
+  btn1.addEventListener("click", () => {
+    overlay.style.display = "block";
+    finalImg.style.display = "block";
+    loveText.style.display = "block";
+    setTimeout(() => { loveText.style.opacity = "1"; }, 300);
+    btn1.style.display = "none";
+    btn2.style.display = "none";
+  });
+</script>
+
+</body>
+</html>
